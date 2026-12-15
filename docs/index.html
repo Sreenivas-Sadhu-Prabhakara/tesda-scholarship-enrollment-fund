@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; font-src 'self'; form-action 'self'">
+<title>TESDA Scholarship Enrolment &amp; Fund-Liquidation Packager · Open MSME</title>
+<meta name="description" content="A free, offline, single-binary tool for TVET providers delivering TESDA TWSP and STEP scholarships: enrol scholars, track training hours against the programme's required hours, and account for every centavo released on an append-only, tamper-evident ledger — with a packet that refuses to assemble while anything is missing.">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<script src="assets/theme-init.js"></script>
+<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/accent.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap">
+    <span class="brand"><span class="dot"></span> Scholarship Packager <span class="tag">Open MSME</span></span>
+    <span class="sp"></span>
+    <a class="home" href="https://sreenivas-sadhu-prabhakara.github.io/openmsme/">All tools</a>
+    <button class="themer" type="button" data-themer>Theme</button>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="hero">
+    <p class="eyebrow">TVET scholarship delivery · Philippines</p>
+    <h1>TESDA scholarship enrolment and fund-liquidation packager</h1>
+    <p class="lede">Delivering a TWSP or STEP scholarship means being able to show, scholar by scholar, that the training happened and that the money was spent on it. This keeps that record on an append-only ledger, works every balance out by replaying it, and refuses to assemble the packet while anything is missing — naming what.</p>
+    <div class="who">
+      <span class="pill">TVET providers delivering TWSP and STEP</span>
+      <span class="pill reg">RA 7796 s. 32 · Omnibus Guidelines, your current year</span>
+      <span class="pill">One binary, runs on your own machine</span>
+    </div>
+  </section>
+
+  <div class="prose">
+
+    <div class="note">
+      <p><strong>THIS LAYOUT IS THIS TOOL'S OWN, NOT TESDA'S PRESCRIBED FORMAT.</strong> That sentence is printed at the head of every packet the tool produces, shown in its interface, and repeated here, because it is the one thing you must not miss. No published TESDA form or field layout for the billing packet could be sourced. Check it against your current Omnibus Guidelines and your provincial or district office's own checklist before you submit anything based on it. Every packet the tool produces is stamped <strong>DRAFT</strong> for exactly that reason, and there is no setting anywhere that removes the stamp.</p>
+    </div>
+
+    <h2>What it does</h2>
+
+    <p><strong>It keeps the record a billing packet rests on.</strong> You declare a programme — your own batch reference, the scheme, the qualification, and the required training time, which you enter and this tool never guesses. You enrol scholars against it. You record each session attended, each release of funds, each receipt, and each returned balance. Nothing else goes in; this is not a document vault.</p>
+
+    <p><strong>It answers one question.</strong> <code>Is the packet complete?</code> For a programme on a date, it checks every requirement, says what the ledger holds against each one, and names the rule the verdict came from. While anything is missing it will not produce a document — not the text packet, not the CSVs, not under any query parameter. The refusal lists everything missing, so the refusal is the to-do list.</p>
+
+    <p><strong>It never reports a missing record as a zero.</strong> This is the part worth labouring. A scholar with no attendance entries reads as <strong>NO TRAINING HOURS RECORDED</strong> — a missing training record. It is never rendered as "0 h 00 m of 268 h", which would read as a scholar who simply attended nothing. A programme with no disbursements recorded says there is nothing to liquidate, rather than reporting a tidy nil balance. A programme with no scholars says so instead of producing an empty, complete-looking packet. Three different problems, three different words, never collapsed into one reassuring number.</p>
+
+    <p><strong>It replays rather than stores.</strong> No total anywhere in this tool is a stored figure. Hours trained, funds released, funds liquidated, funds returned, the outstanding balance — every one is worked out by walking the ledger from the first entry, each time it is asked for. There is no running total that can drift, be edited, or be quietly wrong.</p>
+
+    <p><strong>It ties attendance to what can be billed.</strong> The Omnibus Guidelines tie how much of a trainee's training cost may be claimed to how much of the programme that trainee actually attended, in bands. That link is a common reason a claim is cut: the full cost is billed for a trainee who attended two thirds of the programme, and the difference is disallowed. The tool works the band out, names it, and shows the claimable figure — <em>and marks it unconfirmed until you have checked the bands against your own current copy</em>.</p>
+
+    <h2>Who it's for</h2>
+    <p>TVET providers in the <strong>Philippines</strong> delivering TESDA scholarship programmes — <strong>TWSP</strong>, the Training for Work Scholarship Program, and <strong>STEP</strong>, the Special Training for Employment Program — and specifically the registrar or scholarship focal person who assembles the billing documents.</p>
+    <p>It is for the provider who has the attendance sheets in one folder and the receipts in another, and no way of telling, before the packet goes in, which scholar is missing an outcome document and which disbursement is still short.</p>
+
+    <h2>A word about the word "liquidation"</h2>
+    <p>This tool says <em>liquidation</em>, because that is what providers call accounting for scholarship funds. <strong>TESDA's own scholarship issuances do not use the word.</strong> They say <strong>billing documents</strong> and <strong>billing statement</strong>, and payment is made in tranches against those. If you have been searching your Omnibus Guidelines for "liquidation" and finding nothing, that is why — search for "billing". The tool says so in its own interface, at the head of every packet it produces, and here.</p>
+
+    <h2>The rules it implements</h2>
+
+    <h3>The one statute it names</h3>
+    <p>The <strong>Technical Education and Skills Development Act of 1994 (Republic Act No. 7796)</strong> created TESDA, and its <strong>section 32</strong> provides that the Authority shall adopt a system of allocation and funding of scholarship grants responsive to the technical education and skills development needs of the different regions.</p>
+    <p>That is the whole of what this tool asserts about the law. <strong>Neither TWSP nor STEP has an enabling statute of its own</strong> — they are section 32 programmes funded through the annual General Appropriations Act. Several of their sibling programmes do have named statutes; these two do not, and this tool therefore cites none for them rather than attaching one that does not belong.</p>
+
+    <h3>The documents in the payment packet</h3>
+    <p>The annual <strong>Omnibus Guidelines</strong> name what a provider submits for payment: a <strong>billing statement</strong>, the approved <strong>trainee report generated from T2MIS or BSRS</strong>, and the <strong>daily attendance sheet</strong> for the training duration. The Guidelines also carry named, revision-controlled annex forms for the attendance sheet and the learners' achievement report.</p>
+    <p>The tool shows this as a reference list with what it can and cannot evidence against each. <strong>It produces neither the billing statement nor the trainee report</strong>: the first is yours, the second comes out of TESDA's own system from the trainee profiles encoded there. The tool holds their references and the record behind them.</p>
+    <p>And <strong>no checklist closes</strong> — not TESDA's as this tool read it, and certainly not this tool's. The Affidavit of Undertaking a provider signs binds them to submit any other document TESDA or the Commission on Audit asks for, and the provincial office may verify a sample of scholars directly before paying.</p>
+
+    <h3>The attendance thresholds</h3>
+    <p>How much of a trainee's training cost may be claimed follows the share of the programme that trainee attended, in bands. The tool ships the bands it read from the FY 2026 Omnibus Guidelines, <strong>shipped unconfirmed and editable</strong>, with the circular and its issue date attached to them wherever they appear. Until you tick the box saying you have checked them against your own copy, every claimable figure carries an <em>unconfirmed</em> mark and the packet stays a draft for that reason as well as for the layout.</p>
+    <p>That unconfirmed state is deliberately structural rather than a footnote. The circulars are <strong>reissued every fiscal year under a new number</strong> and amended in-year by lettered addenda, so a band baked into a tool goes stale on a schedule.</p>
+
+    <h3>Required training hours</h3>
+    <p>These come from the promulgated <strong>Training Regulation</strong> for the qualification and from your Schedule of Costs row, and they differ for every qualification. <strong>This tool ships no figure for any qualification.</strong> You enter the required time per programme and record where you got it, you tick to say you have checked it, and every hours verdict names that figure and says whether you have confirmed it.</p>
+
+    <h2>What this tool deliberately does not know</h2>
+    <details class="assumptions" open>
+      <summary>Every figure we did not ship, and why</summary>
+      <p><strong>No rate, no allowance, no per-scholar cost.</strong> The per-qualification training cost, assessment fee and training support fund are set in TESDA's <strong>Schedule of Costs</strong> circular, which is reissued annually and amended in-year. It is a long per-qualification table, and a stale rate inside a tool is worse than no rate — it looks authoritative. Not one peso figure in this tool comes from the tool. You read your own qualification's row and type the amounts in.</p>
+      <p><strong>No deadline.</strong> We could not source a current billing or liquidation deadline we were confident enough to print, so the tool sets none and warns of none. Your own provincial or district office and your funding document say when the billing is due. A tool that invents a deadline teaches you to trust the wrong date.</p>
+      <p><strong>No prescribed layout.</strong> Covered above, and it is the reason every packet is a draft.</p>
+      <p><strong>No registration or accreditation check.</strong> Your TESDA reference is text you type; this tool does not know, look up or validate any registration or accreditation number, and getting a programme registered is a different tool's job.</p>
+      <p><strong>The circular numbers rotate.</strong> The Omnibus Guidelines and the Schedule of Costs are reissued every fiscal year under new numbers. The ones this tool names were current when it was written, and are named so you can find the current ones — not so you can rely on these. Where your copy differs from anything here, your copy is right.</p>
+    </details>
+
+    <h2>The ledger</h2>
+    <p>This is a register of public money, and it is built like one.</p>
+    <p><strong>Append-only.</strong> There is no edit path and no delete path — not in the interface, not in the API, not in the domain package. One endpoint creates an entry and there is no <code>PUT</code> or <code>DELETE</code> for one. A mistake is corrected by a <strong>new entry</strong> naming the entry it supersedes and saying why; both stay in the ledger, the superseded one struck through with the reason beside it, counting towards nothing. An entry that should never have been made is <strong>voided</strong>, which also adds an entry.</p>
+    <p><strong>Nothing can be back-dated.</strong> When an entry was recorded is stamped by the tool from the clock and no caller can set it. The date you assert something happened on — the session date, the date on the receipt, the day a scholar withdrew — is a separate, separately-labelled field. The two are shown apart everywhere, because they answer different questions.</p>
+    <p><strong>Refusals, with the arithmetic.</strong> A receipt can be claimed once, against any disbursement; presenting it twice is refused and the refusal names the entry that already claimed it. A liquidation can never exceed the funds released; the refusal states what was released, what has already been liquidated, what was returned, what is left, and by how much the receipt overshoots. A correction that would cut a disbursement below what has already been liquidated against it is refused too — the replay reaches the receipt that no longer fits and says so.</p>
+
+    <h3>Tamper-evident, because it is implemented</h3>
+    <p>Each entry carries a <strong>SHA-256</strong> hash over the previous entry's hash together with its own content. A verify operation re-walks the chain and names the <em>first</em> entry where it breaks; every entry after that one is unverifiable too, because each hash is computed over the one before it. There is a test that serialises a ledger, edits an amount in it the way a text editor would, reads it back, and checks that the break is reported at that entry.</p>
+    <p>If the chain is broken when the tool starts, <strong>the tool will not open the file</strong>, and says which entry is at fault. A chain this tool wrote cannot break, so a break means the file was changed by something else. Showing balances read off a ledger nobody can vouch for would be worse than not opening at all.</p>
+    <p>It is evidence of tampering, not prevention of it. Anyone who can write the file can rewrite the whole chain. It tells you the file was edited behind the tool's back; it does not stop that happening.</p>
+
+    <h2>Money and training time</h2>
+    <p>Every amount is a whole number of <strong>centavos</strong>, held as an integer, never as a decimal or a floating-point number, with the unit in the data model and on screen. Public money is reconciled to the centavo, and a peso amount held as a binary float cannot represent ₱1,234.57 exactly.</p>
+    <p><strong>Released, liquidated, returned and the balance involve no division at all</strong> — integer addition and subtraction only — so no rounding occurs in any of them, and none needs to be stated. The <strong>one</strong> division in the tool is the claimable share of a training cost, cost × band ÷ 100, and it is <strong>floored</strong> to the centavo: rounded down, never up, so the tool never produces a larger claim than the exact share.</p>
+    <p>An amount typed with three or more decimal places is <strong>refused</strong>, not rounded. A third decimal is a typo, and silently dropping it is how a reconciliation ends up a centavo out with nobody able to say where. Training time is whole <strong>minutes</strong> and is compared in minutes; the attendance percentage is floored to a whole per cent before it is matched to a band, so a trainee on 79.9 per cent falls in the lower band.</p>
+
+    <h2>A worked example</h2>
+    <p>A provider declares <code>TWSP-2026-01</code> for a welding qualification, enters the required training time from the Training Regulation, ticks to say they checked it, and types the training cost from their own Schedule of Costs row. They enrol four scholars and record sessions as the batch runs.</p>
+    <pre>Programme TWSP-2026-01 · required 10 h 00 m · training cost PHP 12,690.00 per scholar
+
+S-0001  10 h 00 m over 10 sessions   100%  →  100% band  →  PHP 12,690.00 claimable
+S-0002   8 h 00 m over  8 sessions    80%  →  100% band  →  PHP 12,690.00 claimable
+S-0003   5 h 00 m over  5 sessions    50%  →   50% band  →  PHP  6,345.00 claimable
+S-0004   no attendance entry at all         →  NO TRAINING HOURS RECORDED
+                                               no claimable figure is given,
+                                               and none should be read as nought</pre>
+    <p>One disbursement of ₱12,690.00 comes in. A receipt for ₱10,000.00 is recorded against it; the packet says <em>partly liquidated, ₱2,690.00 still to account for</em>, and refuses to assemble. The ₱2,690.00 is returned, the packet settles, and the document can be produced — stamped DRAFT, with the layout notice at its head, the rounding statement under it, and every ledger entry number printed beside the line it produced.</p>
+    <p>S-0004 keeps the packet open until either their training record is entered or their withdrawal is. A scholar who withdrew is accounted for rather than failed: the hours they did attend, the date they stopped and the reason are on the record, short hours are expected and marked as such — and the funds released for them still have to be liquidated or returned before the packet closes.</p>
+
+    <h2>Install &amp; run</h2>
+    <p>One binary, nothing outside the Go standard library. With Go 1.25 or later:</p>
+    <pre># build it once, then run the binary anywhere
+go build -o tesda-scholarship-enrollment-fund .
+./tesda-scholarship-enrollment-fund
+
+# or run it straight from the source directory
+go run .
+
+# choose a different port or data file
+./tesda-scholarship-enrollment-fund -addr 127.0.0.1:20285 -data ~/scholarships.json
+
+# run the tests
+go test ./...</pre>
+    <p>Then open <code>http://127.0.0.1:20285/</code>. It binds to the loopback address, so it is not reachable from your network unless you deliberately change <code>-addr</code>.</p>
+    <p>Start under <strong>Settings &amp; scope</strong>: enter your provider details, then read the attendance bands and either confirm them against your own copy of the Omnibus Guidelines or replace them with your own. Then declare a programme, enter its required training time, and enrol your scholars.</p>
+
+    <h2>Features</h2>
+    <div class="featgrid">
+      <div class="feat">
+        <h3>A packet that refuses</h3>
+        <p>No document is produced while anything is missing — no flag, no parameter, no override. The refusal names every missing item and is itself the to-do list.</p>
+      </div>
+      <div class="feat">
+        <h3>Missing is not zero</h3>
+        <p>No attendance recorded reads as a missing training record, never as nought hours attended. No disbursement recorded reads as nothing to liquidate, never as a settled account.</p>
+      </div>
+      <div class="feat">
+        <h3>Append-only, hash-chained</h3>
+        <p>No edit, no delete, no back-dating. Corrections supersede and both entries stay. A chain that breaks names the entry, and the tool will not open the file.</p>
+      </div>
+      <div class="feat">
+        <h3>Balances replayed, never stored</h3>
+        <p>Every total is worked out from the entries each time it is asked for, so there is no running figure that can drift away from the record behind it.</p>
+      </div>
+      <div class="feat">
+        <h3>One receipt, one claim</h3>
+        <p>The same receipt twice is refused, against this disbursement or any other, naming the entry that already claimed it. A liquidation can never exceed what was released.</p>
+      </div>
+      <div class="feat">
+        <h3>Every verdict names its rule</h3>
+        <p>No bare yes or no anywhere. Each check prints what was found, the rule it was measured against, where that rule came from, and whether you have confirmed the figure behind it.</p>
+      </div>
+      <div class="feat">
+        <h3>Centavos, and one stated rounding</h3>
+        <p>Integer centavos throughout, no division in any balance, and the single division that exists is floored so a claim is never larger than the exact share.</p>
+      </div>
+      <div class="feat">
+        <h3>Personal data stays put</h3>
+        <p>One owner-only file on your machine. No outbound call of any kind. No name or identifier in a log line, and none in the name of a file you download.</p>
+      </div>
+    </div>
+
+    <h2>Jobs this tool leaves to others</h2>
+    <p>Each of these is a separate Open MSME tool. This one records a <em>reference</em> to what they produce and reimplements none of them, so every fact has one home rather than two that disagree.</p>
+    <ul>
+      <li><strong><a href="https://sreenivas-sadhu-prabhakara.github.io/tesda-utpras-program-registration/">TESDA UTPRAS Program Registration</a></strong> — getting the programme registered in the first place. This tool assumes yours already is.</li>
+      <li><strong><a href="https://sreenivas-sadhu-prabhakara.github.io/audit-grade-attendance-qr-selfie/">Audit-grade Attendance (QR + selfie)</a></strong> — capturing attendance at the session, with evidence. This tool holds the session totals and the capture record's reference; it captures nothing and stores no photograph.</li>
+      <li><strong><a href="https://sreenivas-sadhu-prabhakara.github.io/tvet-competency-based-assessment/">TVET Competency-based Assessment</a></strong> — running assessment and tracking certification. This tool records that a result exists, by its reference. It assesses nobody and decides no result.</li>
+      <li><strong><a href="https://sreenivas-sadhu-prabhakara.github.io/trainee-placement-retention-outcome/">Trainee Placement &amp; Retention Outcome</a></strong> — employment outcomes and retention after training. This tool records a placement reference as one packet document; it tracks no retention over time.</li>
+      <li><strong><a href="https://sreenivas-sadhu-prabhakara.github.io/skilling-scheme-batch-milestone-payment/">Skilling Scheme Batch Milestone Payment</a></strong> — the Indian counterpart, PMKVY batch milestone tranches. Different scheme, different country, different arithmetic; this tool is Philippines-only.</li>
+    </ul>
+
+    <h2>Your data, and who can read it</h2>
+    <p>Everything is in <strong>one JSON file</strong>, at the path given by <code>-data</code>, printed when the tool starts and shown in the interface. It holds <strong>personal data</strong>: scholars' names, their addresses, and whatever identifier you record for them. Treat it as you would the enrolment forms in your filing cabinet.</p>
+    <p><strong>Who can read it:</strong> the operating-system user account that owns it, and nobody else. It is written with owner-only permissions and written atomically — to a temporary file in the same directory, then renamed into place — so an interrupted write cannot corrupt what you already had. Anyone with administrator or root access to that machine can read it, as can anyone you give the file to; anywhere you copy or back it up to inherits the same responsibility, and this tool cannot control any of that.</p>
+    <p>A scholar's name, address or identifier <strong>never appears in a log line</strong> — the startup output names the data file and the port and nothing else — and <strong>never appears in the name of a file you download</strong>, because a file name travels through a downloads folder, an email subject and a chat message. The packet and the CSVs are named by programme reference and date only.</p>
+    <p>Nothing leaves your machine. The interface is embedded in the binary, the tool binds to loopback, and it makes <strong>no outbound network call of any kind</strong> — no account, no telemetry, no analytics, no update check, no third-party script or font, and no connection to T2MIS, BSRS or any other TESDA system.</p>
+
+    <div class="note">
+      <p><strong>This is a record-keeping aid, not a filing service.</strong> It submits nothing on your behalf, it is connected to no government system, and it makes nobody compliant, eligible or entitled to anything. It knows only what you typed in: a scholar you did not enrol cannot appear, a session you did not record is reported as missing, and a session you recorded wrongly stays wrong.</p>
+      <p><strong>The packet layout is this tool's own and every packet is a draft.</strong> Confirm the attendance bands, the document list, your required training hours and every amount against your own current Omnibus Guidelines, your own Schedule of Costs row and your provincial or district office's own checklist before you bill anything on them.</p>
+    </div>
+
+    <p><a href="https://github.com/Sreenivas-Sadhu-Prabhakara/tesda-scholarship-enrollment-fund">Source code on GitHub</a> · MIT licensed · part of <a href="https://sreenivas-sadhu-prabhakara.github.io/openmsme/">Open MSME</a>.</p>
+
+  </div>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span>Open MSME · free tools for small businesses · MIT licensed</span>
+    <span><a href="https://sreenivas-sadhu-prabhakara.github.io/openmsme/">All tools</a></span>
+  </div>
+</footer>
+
+<script src="assets/ui.js"></script>
+</body>
+</html>

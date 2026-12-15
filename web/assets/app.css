@@ -1,0 +1,152 @@
+/* Interface-only styles. The shared look lives in style.css and accent.css;
+   this file adds the pieces this tool needs on top of it. */
+
+/* A class that sets display beats the browser's own rule for [hidden], and the
+   download buttons are a .btnrow. Without this, the buttons that assemble the
+   packet stay on screen for a packet that is not complete — which is the one
+   thing this tool must never do. */
+[hidden] { display: none !important }
+
+.tabs { margin: 18px 0 14px; flex-wrap: wrap }
+.panel { margin-bottom: 18px }
+.panel h3.sub {
+  margin: 26px 0 8px; font-size: 15px; letter-spacing: .01em;
+  border-top: 1px solid var(--line); padding-top: 16px;
+}
+.panel h3.sub:first-of-type { border-top: 0; padding-top: 0 }
+.panel > p.hint, .panel p.hint {
+  color: var(--ink-3); font-size: 13px; line-height: 1.6; margin: 0 0 12px; max-width: 76ch;
+}
+
+.flash {
+  margin: 0 0 14px; padding: 10px 14px; border-radius: 8px; font-size: 14px;
+  background: var(--surface-2); border: 1px solid var(--line);
+}
+.flash[data-level="bad"] { background: #fef2f2; border-color: #fecaca; color: #991b1b }
+.flash[data-level="ok"] { background: #f0fdf4; border-color: #bbf7d0; color: #166534 }
+:root[data-theme="dark"] .flash[data-level="bad"] { background: #3f1d1d; border-color: #7f1d1d; color: #fecaca }
+:root[data-theme="dark"] .flash[data-level="ok"] { background: #14321f; border-color: #166534; color: #bbf7d0 }
+
+/* The two strips under the hero: the layout notice, and the chain state. */
+.notice-strip, .chain-strip {
+  margin: 0 0 10px; padding: 12px 14px; border-radius: 8px;
+  font-size: 13px; line-height: 1.6; border: 1px solid var(--line); background: var(--surface-2);
+}
+.notice-strip {
+  border-left: 4px solid var(--tool); font-weight: 500;
+}
+.chain-strip[data-level="bad"] { background: #fef2f2; border-color: #fecaca; color: #991b1b }
+:root[data-theme="dark"] .chain-strip[data-level="bad"] { background: #3f1d1d; border-color: #7f1d1d; color: #fecaca }
+
+.row3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 14px; margin-bottom: 12px }
+.row2 { margin-bottom: 12px }
+.correction {
+  border-top: 1px dashed var(--line); padding-top: 12px; margin-top: 4px;
+}
+.toggles { margin: 8px 0 12px }
+.toggles label {
+  display: flex; gap: 8px; align-items: flex-start; font-size: 13px;
+  color: var(--ink-3); line-height: 1.5; max-width: 76ch;
+}
+.toggles input { margin-top: 2px }
+
+.entryform { margin-bottom: 8px }
+
+/* The packet verdict. */
+.verdict {
+  display: flex; gap: 14px; align-items: baseline; flex-wrap: wrap;
+  padding: 16px 18px; border-radius: 10px; margin: 14px 0; border: 1px solid var(--line);
+}
+.verdict .v { font-size: 20px; font-weight: 650 }
+.verdict .sub { font-size: 13px; color: var(--ink-3) }
+.verdict.no { background: #fef2f2; border-color: #fecaca }
+.verdict.no .v { color: #991b1b }
+.verdict.yes { background: #f0fdf4; border-color: #bbf7d0 }
+.verdict.yes .v { color: #166534 }
+:root[data-theme="dark"] .verdict.no { background: #3f1d1d; border-color: #7f1d1d }
+:root[data-theme="dark"] .verdict.no .v { color: #fecaca }
+:root[data-theme="dark"] .verdict.yes { background: #14321f; border-color: #166534 }
+:root[data-theme="dark"] .verdict.yes .v { color: #bbf7d0 }
+
+.blocking { margin: 0 0 16px; padding: 0; list-style: none }
+.blocking li {
+  padding: 10px 12px; margin-bottom: 6px; border-radius: 8px; font-size: 13px; line-height: 1.6;
+  background: #fef2f2; border: 1px solid #fecaca; color: #7f1d1d;
+}
+:root[data-theme="dark"] .blocking li { background: #3f1d1d; border-color: #7f1d1d; color: #fecaca }
+
+/* Checks: one block per requirement, with the rule under it. */
+.checks { display: grid; gap: 10px; margin: 8px 0 16px }
+.check {
+  border: 1px solid var(--line); border-radius: 8px; padding: 12px 14px; background: var(--surface-2);
+}
+.check .head { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin-bottom: 6px }
+.check .item { font-weight: 600; font-size: 14px }
+.check .found { font-size: 13px; line-height: 1.6; margin: 0 0 8px }
+.check .rule {
+  font-size: 12px; line-height: 1.6; color: var(--ink-3);
+  border-left: 2px solid var(--line); padding-left: 10px;
+}
+.check .rule b { color: var(--ink); font-weight: 600 }
+
+.chip {
+  display: inline-block; padding: 2px 9px; border-radius: 999px; font-size: 11px;
+  font-weight: 650; letter-spacing: .04em; text-transform: uppercase;
+  border: 1px solid var(--line); background: var(--surface-2); color: var(--ink-3);
+}
+.chip.bad { background: #fee2e2; border-color: #fecaca; color: #991b1b }
+.chip.warn { background: #fef3c7; border-color: #fde68a; color: #92400e }
+.chip.good { background: #dcfce7; border-color: #bbf7d0; color: #166534 }
+.chip.note { background: var(--surface-2) }
+:root[data-theme="dark"] .chip.bad { background: #450a0a; border-color: #7f1d1d; color: #fecaca }
+:root[data-theme="dark"] .chip.warn { background: #422006; border-color: #92400e; color: #fde68a }
+:root[data-theme="dark"] .chip.good { background: #052e16; border-color: #166534; color: #bbf7d0 }
+
+.unverified { font-size: 11px; font-weight: 650; letter-spacing: .04em; text-transform: uppercase }
+
+/* Tables. */
+.tablewrap { overflow-x: auto; margin: 6px 0 14px }
+table.grid { width: 100%; border-collapse: collapse; font-size: 13px; min-width: 620px }
+table.grid th, table.grid td {
+  text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--line); vertical-align: top;
+}
+table.grid th { font-size: 11px; text-transform: uppercase; letter-spacing: .04em; color: var(--ink-3) }
+table.grid td.mono, table.grid td.num { font-variant-numeric: tabular-nums }
+table.grid td.num, table.grid th.num { text-align: right }
+table.grid tr.gone td { opacity: .55; text-decoration: line-through }
+table.grid tr.gone td.why { text-decoration: none; opacity: .8; font-style: italic }
+table.grid .sub2 { display: block; color: var(--ink-3); font-size: 12px; margin-top: 2px; text-decoration: none }
+
+.totals { display: grid; gap: 8px; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); margin: 10px 0 16px }
+.totals .t {
+  border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; background: var(--surface-2);
+}
+.totals .t .n { font-size: 17px; font-weight: 650; font-variant-numeric: tabular-nums; display: block }
+.totals .t .l { font-size: 11px; color: var(--ink-3); text-transform: uppercase; letter-spacing: .04em }
+
+.empty { color: var(--ink-3); font-size: 13px; font-style: italic; margin: 6px 0 14px }
+
+.scope { margin: 0 0 14px; padding-left: 18px }
+.scope li { font-size: 13px; line-height: 1.65; margin-bottom: 8px; color: var(--ink-3); max-width: 80ch }
+
+.cite { border: 1px solid var(--line); border-radius: 8px; padding: 12px 14px; margin-bottom: 10px; background: var(--surface-2) }
+.cite h4 { margin: 0 0 4px; font-size: 13.5px }
+.cite p { margin: 0 0 6px; font-size: 13px; line-height: 1.6; color: var(--ink-3); max-width: 80ch }
+.cite p.caveat { color: var(--ink) }
+.cite .where { font-size: 12px; color: var(--ink-3) }
+
+.bandrow { display: grid; grid-template-columns: 1fr 1fr 2fr auto; gap: 10px; margin-bottom: 8px; align-items: end }
+.bandrow button { align-self: end }
+
+#data-file { max-width: 30ch; overflow: hidden; text-overflow: ellipsis; white-space: nowrap }
+#data-file-full, #rounding { word-break: break-word }
+
+@media (max-width: 760px) {
+  .row3, .bandrow { grid-template-columns: 1fr }
+  .tabs { gap: 6px }
+}
+
+@media print {
+  .tabs, .flash, .btnrow, .entryform, .topbar .themer, .hero .who { display: none }
+  .panel[hidden] { display: none }
+}

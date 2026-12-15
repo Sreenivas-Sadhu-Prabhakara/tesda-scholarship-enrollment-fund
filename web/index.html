@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; font-src 'self'; form-action 'self'; connect-src 'self'">
+<meta name="robots" content="noindex, nofollow">
+<title>TESDA Scholarship Enrolment &amp; Fund-Liquidation Packager · Open MSME</title>
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<script src="assets/theme-init.js"></script>
+<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/accent.css">
+<link rel="stylesheet" href="assets/app.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap">
+    <span class="brand"><span class="dot"></span> Scholarship Packager <span class="tag">Open MSME</span></span>
+    <span class="sp"></span>
+    <span class="tag" id="data-file" title="Where your register is stored"></span>
+    <button class="themer" type="button" data-themer>Theme</button>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="hero">
+    <p class="eyebrow">TVET scholarship delivery · Philippines</p>
+    <h1>TESDA scholarship enrolment and fund-liquidation packager</h1>
+    <p class="lede">Enrol scholars, record training hours against what the programme requires, and account for every centavo released — with an append-only ledger, balances replayed rather than stored, and a packet that refuses to assemble while anything is missing.</p>
+    <div class="who">
+      <span class="pill">TVET providers delivering TWSP and STEP</span>
+      <span class="pill reg">RA 7796 s. 32 · Omnibus Guidelines (check your current year)</span>
+      <span class="pill">Runs on your machine</span>
+    </div>
+  </section>
+
+  <p class="notice-strip" id="layout-notice"></p>
+  <p class="chain-strip" id="chain-strip"></p>
+
+  <nav class="tabs seg" aria-label="Sections">
+    <button type="button" data-tab="packet" aria-pressed="true">Packet</button>
+    <button type="button" data-tab="programmes" aria-pressed="false">Programmes</button>
+    <button type="button" data-tab="scholars" aria-pressed="false">Scholars</button>
+    <button type="button" data-tab="attendance" aria-pressed="false">Training hours</button>
+    <button type="button" data-tab="funds" aria-pressed="false">Funds</button>
+    <button type="button" data-tab="ledger" aria-pressed="false">Ledger</button>
+    <button type="button" data-tab="data" aria-pressed="false">Settings &amp; scope</button>
+  </nav>
+
+  <p class="flash" id="flash" role="status" aria-live="polite" hidden></p>
+
+  <!-- ───────── packet ───────── -->
+  <section class="card panel" id="panel-packet">
+    <h2>Is the packet complete?</h2>
+    <div class="row3">
+      <div class="field">
+        <label for="packet-programme">Programme</label>
+        <select id="packet-programme" data-programmes></select>
+      </div>
+      <div class="field">
+        <label for="packet-asof">As of <span class="hint">the date the packet is dated</span></label>
+        <div class="inp"><input type="date" id="packet-asof"></div>
+      </div>
+      <div class="field">
+        <label>&nbsp;</label>
+        <button class="btn primary" type="button" id="packet-refresh">Assemble the packet</button>
+      </div>
+    </div>
+    <div id="packet-verdict"></div>
+    <div id="packet-blocking"></div>
+    <div id="packet-totals"></div>
+    <div id="packet-checks"></div>
+    <div id="packet-scholars"></div>
+    <div class="btnrow" id="packet-downloads" hidden>
+      <a class="btn" id="dl-packet" href="#" download>Download the packet (text)</a>
+      <a class="btn" id="dl-scholars" href="#" download>Scholar schedule (CSV)</a>
+      <a class="btn" id="dl-funds" href="#" download>Fund schedule (CSV)</a>
+    </div>
+    <p class="note" id="packet-draft"></p>
+  </section>
+
+  <!-- ───────── programmes ───────── -->
+  <section class="card panel" id="panel-programmes" hidden>
+    <h2>Programmes</h2>
+    <p class="hint">A programme is one batch you are delivering, under your own reference. The required training time is <strong>yours to enter</strong> — it comes from the Training Regulation for the qualification and this tool ships no figure for any qualification. The training cost per scholar comes from your own Schedule of Costs row.</p>
+    <div id="programme-list"></div>
+
+    <h3 class="sub">Declare a programme, or amend one</h3>
+    <form id="form-programme" class="entryform" data-kind="programme">
+      <div class="row3">
+        <div class="field">
+          <label for="p-id">Your programme reference <span class="hint">batch or project code</span></label>
+          <div class="inp"><input type="text" id="p-id" name="programmeId" required placeholder="TWSP-2026-01"></div>
+        </div>
+        <div class="field">
+          <label for="p-scheme">Scheme</label>
+          <select id="p-scheme" name="scheme" data-schemes></select>
+        </div>
+        <div class="field">
+          <label for="p-date">Start date</label>
+          <div class="inp"><input type="date" id="p-date" name="eventDate" required></div>
+        </div>
+      </div>
+      <div class="field">
+        <label for="p-qual">Qualification <span class="hint">as it appears on your registration</span></label>
+        <div class="inp"><input type="text" id="p-qual" name="qualification" required placeholder="Shielded Metal Arc Welding NC II"></div>
+      </div>
+      <div class="row3">
+        <div class="field">
+          <label for="p-hours">Required training time <span class="hint">hours (268), hours and minutes (268h30) or minutes (16110m)</span></label>
+          <div class="inp"><input type="text" id="p-hours" name="requiredTime" placeholder="268"></div>
+        </div>
+        <div class="field">
+          <label for="p-cost">Training cost per scholar <span class="hint">pesos and centavos, from your own Schedule of Costs row</span></label>
+          <div class="inp"><span class="pre">PHP</span><input type="text" id="p-cost" name="amount" placeholder="12,690.00"></div>
+        </div>
+        <div class="field">
+          <label for="p-funding">Funding reference <span class="hint">as on your funding document</span></label>
+          <div class="inp"><input type="text" id="p-funding" name="fundingRef"></div>
+        </div>
+      </div>
+      <div class="field">
+        <label for="p-basis">Where the required hours came from</label>
+        <div class="inp"><input type="text" id="p-basis" name="hoursBasis" placeholder="Training Regulation for the qualification, read on ..."></div>
+      </div>
+      <div class="toggles">
+        <label><input type="checkbox" id="p-confirmed" name="hoursConfirmed"> I have checked the required training time against that document myself</label>
+      </div>
+      <div class="row2 correction">
+        <div class="field">
+          <label for="p-supersedes">Amending an entry? <span class="hint">the ledger entry number this corrects — leave blank to declare a new programme</span></label>
+          <div class="inp"><input type="number" id="p-supersedes" name="supersedes" min="1"></div>
+        </div>
+        <div class="field">
+          <label for="p-reason">Why <span class="hint">required on a correction; it becomes part of the record</span></label>
+          <div class="inp"><input type="text" id="p-reason" name="reason"></div>
+        </div>
+      </div>
+      <div class="btnrow"><button class="btn primary" type="submit">Append to the ledger</button></div>
+    </form>
+  </section>
+
+  <!-- ───────── scholars ───────── -->
+  <section class="card panel" id="panel-scholars" hidden>
+    <h2>Scholars</h2>
+    <p class="hint">Names, addresses and identifiers are personal data. They stay in the data file on this machine, they are never sent anywhere, and they never appear in a log line or in the name of a file you download.</p>
+    <div id="scholar-list"></div>
+
+    <h3 class="sub">Enrol a scholar</h3>
+    <form id="form-enrolment" class="entryform" data-kind="enrolment">
+      <div class="row3">
+        <div class="field">
+          <label for="e-programme">Programme</label>
+          <select id="e-programme" name="programmeId" data-programmes required></select>
+        </div>
+        <div class="field">
+          <label for="e-id">Your scholar reference</label>
+          <div class="inp"><input type="text" id="e-id" name="scholarId" required placeholder="S-0001"></div>
+        </div>
+        <div class="field">
+          <label for="e-date">Enrolled on</label>
+          <div class="inp"><input type="date" id="e-date" name="eventDate" required></div>
+        </div>
+      </div>
+      <div class="row2">
+        <div class="field">
+          <label for="e-name">Name <span class="hint">as on the scholar's own documents</span></label>
+          <div class="inp"><input type="text" id="e-name" name="scholarName" required></div>
+        </div>
+        <div class="field">
+          <label for="e-address">Address</label>
+          <div class="inp"><input type="text" id="e-address" name="address"></div>
+        </div>
+      </div>
+      <div class="row2">
+        <div class="field">
+          <label for="e-idkind">Identifier kind <span class="hint">say what the number is, in your own words</span></label>
+          <div class="inp"><input type="text" id="e-idkind" name="identifierKind" placeholder="Learner reference as we hold it"></div>
+        </div>
+        <div class="field">
+          <label for="e-ident">Identifier</label>
+          <div class="inp"><input type="text" id="e-ident" name="identifier"></div>
+        </div>
+      </div>
+      <div class="row2 correction">
+        <div class="field">
+          <label for="e-supersedes">Correcting an entry? <span class="hint">the ledger entry number</span></label>
+          <div class="inp"><input type="number" id="e-supersedes" name="supersedes" min="1"></div>
+        </div>
+        <div class="field">
+          <label for="e-reason">Why</label>
+          <div class="inp"><input type="text" id="e-reason" name="reason"></div>
+        </div>
+      </div>
+      <div class="btnrow"><button class="btn primary" type="submit">Append to the ledger</button></div>
+    </form>
+
+    <h3 class="sub">Record a withdrawal</h3>
+    <form id="form-withdrawal" class="entryform" data-kind="withdrawal">
+      <div class="row3">
+        <div class="field">
+          <label for="w-scholar">Scholar</label>
+          <select id="w-scholar" name="scholarId" data-scholars required></select>
+        </div>
+        <div class="field">
+          <label for="w-date">Stopped training on</label>
+          <div class="inp"><input type="date" id="w-date" name="eventDate" required></div>
+        </div>
+        <div class="field">
+          <label for="w-reason">Reason <span class="hint">a packet has to account for why someone did not finish</span></label>
+          <div class="inp"><input type="text" id="w-reason" name="reason" required></div>
+        </div>
+      </div>
+      <div class="btnrow"><button class="btn primary" type="submit">Append to the ledger</button></div>
+    </form>
+
+    <h3 class="sub">Record an outcome document</h3>
+    <p class="hint">This tool records that a document exists and where it is. It holds no document, it assesses nobody, and it decides no outcome. Competency assessment and placement tracking are other Open MSME tools' jobs — see <em>Settings &amp; scope</em>.</p>
+    <form id="form-outcome" class="entryform" data-kind="outcome">
+      <div class="row3">
+        <div class="field">
+          <label for="o-kind">Document</label>
+          <select id="o-kind" name="outcomeKind" data-outcome-kinds></select>
+        </div>
+        <div class="field">
+          <label for="o-scholar">Scholar <span class="hint">leave at “the programme” for a billing statement or trainee report</span></label>
+          <select id="o-scholar" name="scholarId" data-scholars-or-programme></select>
+        </div>
+        <div class="field">
+          <label for="o-programme">Programme <span class="hint">used when no scholar is chosen</span></label>
+          <select id="o-programme" name="programmeId" data-programmes></select>
+        </div>
+      </div>
+      <div class="row2">
+        <div class="field">
+          <label for="o-ref">Document reference</label>
+          <div class="inp"><input type="text" id="o-ref" name="outcomeRef" required></div>
+        </div>
+        <div class="field">
+          <label for="o-date">Date on the document</label>
+          <div class="inp"><input type="date" id="o-date" name="eventDate" required></div>
+        </div>
+      </div>
+      <div class="btnrow"><button class="btn primary" type="submit">Append to the ledger</button></div>
+    </form>
+  </section>
+
+  <!-- ───────── attendance ───────── -->
+  <section class="card panel" id="panel-attendance" hidden>
+    <h2>Training hours</h2>
+    <p class="hint">One entry per session attended. If a scholar was absent you record <strong>nothing</strong>, not a session of nought — a scholar with no sessions reads as <em>no training hours recorded</em> everywhere in this tool, which is a missing record and not a scholar who attended nothing.</p>
+    <div id="attendance-summary"></div>
+    <form id="form-attendance" class="entryform" data-kind="attendance">
+      <div class="row3">
+        <div class="field">
+          <label for="a-scholar">Scholar</label>
+          <select id="a-scholar" name="scholarId" data-scholars required></select>
+        </div>
+        <div class="field">
+          <label for="a-date">Session date</label>
+          <div class="inp"><input type="date" id="a-date" name="eventDate" required></div>
+        </div>
+        <div class="field">
+          <label for="a-time">Length <span class="hint">8, 7h30 or 450m</span></label>
+          <div class="inp"><input type="text" id="a-time" name="trainingTime" required placeholder="8"></div>
+        </div>
+      </div>
+      <div class="row2">
+        <div class="field">
+          <label for="a-ref">Attendance sheet reference <span class="hint">the sheet or daily record this came from</span></label>
+          <div class="inp"><input type="text" id="a-ref" name="attendanceRef"></div>
+        </div>
+        <div class="field">
+          <label for="a-note">Note</label>
+          <div class="inp"><input type="text" id="a-note" name="sessionNote"></div>
+        </div>
+      </div>
+      <div class="row2 correction">
+        <div class="field">
+          <label for="a-supersedes">Correcting an entry? <span class="hint">the ledger entry number</span></label>
+          <div class="inp"><input type="number" id="a-supersedes" name="supersedes" min="1"></div>
+        </div>
+        <div class="field">
+          <label for="a-reason">Why</label>
+          <div class="inp"><input type="text" id="a-reason" name="reason"></div>
+        </div>
+      </div>
+      <div class="btnrow"><button class="btn primary" type="submit">Append to the ledger</button></div>
+    </form>
+  </section>
+
+  <!-- ───────── funds ───────── -->
+  <section class="card panel" id="panel-funds" hidden>
+    <h2>Funds</h2>
+    <p class="hint">Every amount is whole centavos. Balances are released minus liquidated minus returned, worked out by replaying the ledger every time — there is no stored total anywhere in this tool. A receipt can be claimed <strong>once</strong>, and a liquidation can never exceed the funds released.</p>
+    <div id="fund-list"></div>
+
+    <h3 class="sub">Record funds released</h3>
+    <form id="form-disbursement" class="entryform" data-kind="disbursement">
+      <div class="row3">
+        <div class="field">
+          <label for="d-programme">Programme</label>
+          <select id="d-programme" name="programmeId" data-programmes required></select>
+        </div>
+        <div class="field">
+          <label for="d-ref">Disbursement reference <span class="hint">cheque, advice or whatever your document calls it</span></label>
+          <div class="inp"><input type="text" id="d-ref" name="disbursementRef" required></div>
+        </div>
+        <div class="field">
+          <label for="d-date">Released on</label>
+          <div class="inp"><input type="date" id="d-date" name="eventDate" required></div>
+        </div>
+      </div>
+      <div class="row3">
+        <div class="field">
+          <label for="d-amount">Amount</label>
+          <div class="inp"><span class="pre">PHP</span><input type="text" id="d-amount" name="amount" required placeholder="12,690.00"></div>
+        </div>
+        <div class="field">
+          <label for="d-payee">Payee</label>
+          <div class="inp"><input type="text" id="d-payee" name="payee"></div>
+        </div>
+        <div class="field">
+          <label for="d-scholar">For one scholar? <span class="hint">leave blank for the whole programme</span></label>
+          <select id="d-scholar" name="scholarId" data-scholars-optional></select>
+        </div>
+      </div>
+      <div class="field">
+        <label for="d-particulars">Particulars</label>
+        <div class="inp"><input type="text" id="d-particulars" name="particulars"></div>
+      </div>
+      <div class="row2 correction">
+        <div class="field">
+          <label for="d-supersedes">Correcting an entry? <span class="hint">the ledger entry number</span></label>
+          <div class="inp"><input type="number" id="d-supersedes" name="supersedes" min="1"></div>
+        </div>
+        <div class="field">
+          <label for="d-reason">Why</label>
+          <div class="inp"><input type="text" id="d-reason" name="reason"></div>
+        </div>
+      </div>
+      <div class="btnrow"><button class="btn primary" type="submit">Append to the ledger</button></div>
+    </form>
+
+    <h3 class="sub">Liquidate against a receipt</h3>
+    <form id="form-liquidation" class="entryform" data-kind="liquidation">
+      <div class="row3">
+        <div class="field">
+          <label for="l-disbursement">Disbursement</label>
+          <select id="l-disbursement" name="disbursementRef" data-disbursements required></select>
+        </div>
+        <div class="field">
+          <label for="l-receipt">Receipt or invoice number <span class="hint">one receipt, one claim</span></label>
+          <div class="inp"><input type="text" id="l-receipt" name="receiptRef" required></div>
+        </div>
+        <div class="field">
+          <label for="l-date">Date on the receipt</label>
+          <div class="inp"><input type="date" id="l-date" name="eventDate" required></div>
+        </div>
+      </div>
+      <div class="row3">
+        <div class="field">
+          <label for="l-amount">Amount</label>
+          <div class="inp"><span class="pre">PHP</span><input type="text" id="l-amount" name="amount" required></div>
+        </div>
+        <div class="field">
+          <label for="l-payee">Paid to</label>
+          <div class="inp"><input type="text" id="l-payee" name="payee"></div>
+        </div>
+        <div class="field">
+          <label for="l-particulars">Particulars</label>
+          <div class="inp"><input type="text" id="l-particulars" name="particulars"></div>
+        </div>
+      </div>
+      <div class="row2 correction">
+        <div class="field">
+          <label for="l-supersedes">Correcting an entry? <span class="hint">the ledger entry number</span></label>
+          <div class="inp"><input type="number" id="l-supersedes" name="supersedes" min="1"></div>
+        </div>
+        <div class="field">
+          <label for="l-reason">Why</label>
+          <div class="inp"><input type="text" id="l-reason" name="reason"></div>
+        </div>
+      </div>
+      <div class="btnrow"><button class="btn primary" type="submit">Append to the ledger</button></div>
+    </form>
+
+    <h3 class="sub">Return an unexpended balance</h3>
+    <form id="form-return" class="entryform" data-kind="return">
+      <div class="row3">
+        <div class="field">
+          <label for="r-disbursement">Disbursement</label>
+          <select id="r-disbursement" name="disbursementRef" data-disbursements required></select>
+        </div>
+        <div class="field">
+          <label for="r-amount">Amount returned</label>
+          <div class="inp"><span class="pre">PHP</span><input type="text" id="r-amount" name="amount" required></div>
+        </div>
+        <div class="field">
+          <label for="r-date">Returned on</label>
+          <div class="inp"><input type="date" id="r-date" name="eventDate" required></div>
+        </div>
+      </div>
+      <div class="row2">
+        <div class="field">
+          <label for="r-receipt">Deposit slip or receipt reference</label>
+          <div class="inp"><input type="text" id="r-receipt" name="receiptRef"></div>
+        </div>
+        <div class="field">
+          <label for="r-particulars">Particulars</label>
+          <div class="inp"><input type="text" id="r-particulars" name="particulars"></div>
+        </div>
+      </div>
+      <div class="btnrow"><button class="btn primary" type="submit">Append to the ledger</button></div>
+    </form>
+  </section>
+
+  <!-- ───────── ledger ───────── -->
+  <section class="card panel" id="panel-ledger" hidden>
+    <h2>The ledger</h2>
+    <p class="hint">Append-only. There is no edit and no delete, here or in the API. A mistake is corrected by a new entry naming the one it supersedes; the original stays, struck through. Each entry carries a SHA-256 hash of the entry before it and its own content, so a change made to the file outside this tool breaks the chain at that entry and the tool will not open the file.</p>
+    <div class="btnrow">
+      <button class="btn" type="button" id="verify-now">Verify the chain</button>
+      <button class="btn ghost" type="button" id="ledger-refresh">Reload</button>
+    </div>
+    <div id="verify-result"></div>
+    <div id="ledger-table"></div>
+
+    <h3 class="sub">Void an entry</h3>
+    <p class="hint">Use this when an entry should never have been made at all — it was recorded against the wrong scholar, or twice. A void adds an entry; it removes nothing.</p>
+    <form id="form-void" class="entryform" data-kind="void">
+      <div class="row2">
+        <div class="field">
+          <label for="v-supersedes">Ledger entry to void</label>
+          <div class="inp"><input type="number" id="v-supersedes" name="supersedes" min="1" required></div>
+        </div>
+        <div class="field">
+          <label for="v-reason">Why</label>
+          <div class="inp"><input type="text" id="v-reason" name="reason" required></div>
+        </div>
+      </div>
+      <div class="btnrow"><button class="btn primary" type="submit">Append the void</button></div>
+    </form>
+  </section>
+
+  <!-- ───────── settings and scope ───────── -->
+  <section class="card panel" id="panel-data" hidden>
+    <h2>Settings &amp; scope</h2>
+
+    <h3 class="sub">Your details, as they appear on the packet</h3>
+    <form id="form-provider">
+      <div class="row2">
+        <div class="field">
+          <label for="pr-name">Provider name</label>
+          <div class="inp"><input type="text" id="pr-name" name="name"></div>
+        </div>
+        <div class="field">
+          <label for="pr-ref">Your TESDA reference <span class="hint">your own text — this tool validates no registration number</span></label>
+          <div class="inp"><input type="text" id="pr-ref" name="accreditationRef"></div>
+        </div>
+      </div>
+      <div class="row2">
+        <div class="field">
+          <label for="pr-address">Address</label>
+          <div class="inp"><input type="text" id="pr-address" name="address"></div>
+        </div>
+        <div class="field">
+          <label for="pr-office">TESDA provincial or district office</label>
+          <div class="inp"><input type="text" id="pr-office" name="districtOffice"></div>
+        </div>
+      </div>
+      <div class="row2">
+        <div class="field">
+          <label for="pr-focal">Scholarship focal person</label>
+          <div class="inp"><input type="text" id="pr-focal" name="focalPerson"></div>
+        </div>
+        <div class="field">
+          <label for="pr-contact">Contact</label>
+          <div class="inp"><input type="text" id="pr-contact" name="contact"></div>
+        </div>
+      </div>
+      <div class="btnrow"><button class="btn primary" type="submit">Save</button></div>
+    </form>
+
+    <h3 class="sub">Attendance bands <span class="unverified" id="bands-state"></span></h3>
+    <p class="hint" id="bands-source"></p>
+    <form id="form-params">
+      <div id="bands-rows"></div>
+      <div class="field">
+        <label for="bands-src">Where your bands come from</label>
+        <div class="inp"><input type="text" id="bands-src" name="bandsSource"></div>
+      </div>
+      <div class="toggles">
+        <label><input type="checkbox" id="bands-confirmed"> I have read my own current copy of the Omnibus Guidelines and checked both these bands and the document list above against it</label>
+      </div>
+      <div class="btnrow">
+        <button class="btn primary" type="submit">Save the bands</button>
+        <button class="btn ghost" type="button" id="bands-add">Add a band</button>
+      </div>
+    </form>
+
+    <h3 class="sub">What this tool did not source</h3>
+    <ul class="scope" id="unsourced"></ul>
+
+    <h3 class="sub">What it does name</h3>
+    <div id="citations"></div>
+
+    <h3 class="sub">The documents the Omnibus Guidelines name</h3>
+    <div id="billing-documents"></div>
+
+    <h3 class="sub">The packet's sections — this tool's own layout</h3>
+    <div id="sections"></div>
+
+    <h3 class="sub">Jobs this tool leaves to other Open MSME tools</h3>
+    <div id="siblings"></div>
+
+    <h3 class="sub">Rounding and units</h3>
+    <p class="note" id="rounding"></p>
+
+    <h3 class="sub">Where your data is</h3>
+    <p class="note" id="data-file-full"></p>
+  </section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span>Open MSME · free tools for small businesses · MIT licensed</span>
+    <span><a href="https://sreenivas-sadhu-prabhakara.github.io/tesda-scholarship-enrollment-fund/">About this tool</a></span>
+  </div>
+</footer>
+
+<script src="assets/ui.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>

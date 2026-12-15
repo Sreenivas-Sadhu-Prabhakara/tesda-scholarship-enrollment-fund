@@ -1,0 +1,23 @@
+# the built binary
+/tesda-scholarship-enrollment-fund
+/tesda-scholarship-enrollment-fund.exe
+
+# the ledger — scholars' names, addresses and identifiers. Never commit it.
+*-data.json
+*-data.json.tmp-*
+*.json.tmp-*
+
+# downloads produced by the tool
+DRAFT-packet-*.txt
+DRAFT-scholar-schedule-*.csv
+DRAFT-fund-schedule-*.csv
+
+# this build's scratch space
+.tmp/
+
+# editor and OS litter
+.DS_Store
+*.swp
+*~
+.idea/
+.vscode/
